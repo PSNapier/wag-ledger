@@ -1,0 +1,27 @@
+---
+description: PowerShell terminal commands on Windows 11
+alwaysApply: true
+---
+
+# PowerShell Terminal (Windows 11)
+
+Terminal commands run in **PowerShell**, not bash. Use PowerShell syntax.
+
+## Sequential Commands
+
+- **❌ Invalid**: `&&` is not a statement separator in PowerShell
+- **✅ Use**: `;` to chain commands
+
+```
+# Wrong
+cd "path"; npm install && npm run build
+
+# Correct
+cd "path"; npm install; npm run build
+```
+
+## Other Differences
+
+- Use `New-Item` or `mkdir` instead of `touch` for creating files
+- Path separators: prefer `\` or `/` (both work); quote paths with spaces
+- Use `-Force` instead of `rm -f` for overwriting
